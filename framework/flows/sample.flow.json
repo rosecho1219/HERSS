@@ -1,0 +1,60 @@
+{
+  "id": "flow-001",
+  "name": "작업자 위험 예측 플로우",
+  "nodes": [
+    {
+      "id": "node-ingest",
+      "type": "ingestion",
+      "config": {
+        "sources": ["cctv", "wearable", "plc"],
+        "stream": "kafka"
+      }
+    },
+    {
+      "id": "node-validate",
+      "type": "validation",
+      "config": {
+        "ruleset": "quality-v1"
+      }
+    },
+    {
+      "id": "node-infer",
+      "type": "inference",
+      "config": {
+        "model": "risk-predictor-v1",
+        "latency_budget_ms": 200
+      }
+    },
+    {
+      "id": "node-response",
+      "type": "response",
+      "config": {
+        "actions": ["alert", "stop_equipment"],
+        "bpm_process": "incident_response"
+      }
+    },
+    {
+      "id": "node-work-permit",
+      "type": "work_permit",
+      "config": {
+        "inputs": ["job_plan", "environment", "equipment_status"],
+        "risk_model": "permit-risk-v1"
+      }
+    },
+    {
+      "id": "node-integration",
+      "type": "integration",
+      "config": {
+        "targets": ["MES", "SafetySystem"],
+        "mode": "realtime"
+      }
+    }
+  ],
+  "edges": [
+    { "from": "node-ingest", "to": "node-validate" },
+    { "from": "node-validate", "to": "node-infer" },
+    { "from": "node-infer", "to": "node-response" },
+    { "from": "node-response", "to": "node-work-permit" },
+    { "from": "node-work-permit", "to": "node-integration" }
+  ]
+}
