@@ -23,6 +23,10 @@ framework/
   config/               # 정량 지표 및 환경 설정
   integration/          # 외부 시스템 연동 스펙
   bpm/                  # BPM 템플릿/프로세스 정의
+packages/               # 모노레포 워크스페이스
+  client/               # 프론트엔드(Next.js, React Flow, TailwindCSS, Shadcn UI)
+  server/               # 백엔드 런타임(Node.js, NestJS, Socket.io)
+  ai-engine/            # AI 서비스(Python, FastAPI, LangChain)
 ```
 
 ## 빠른 개념도
