@@ -1,0 +1,11 @@
+risk_prediction_accuracy_percent: 0
+risk_prediction_latency_ms: 0
+incident_type_classification_accuracy_percent: 0
+commercialization_level:
+  trl: 0
+  notes: ""
+roadmap:
+  year_2:
+    milestone: "프로토타입 개발 완료"
+  year_3:
+    milestone: "현장 적용 실증 테스트 완료"
